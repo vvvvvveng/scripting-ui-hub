@@ -59,10 +59,25 @@ jobs:
           else
             git commit -m "chore(deps): sync UI libraries from npm $(date -u +%Y-%m-%d) [skip ci]"
           fi
-          git pull --rebase --autostash origin main
-          for i in 1 2 3; do
-            if git push; then exit 0; fi
-            sleep 3
-            git pull --rebase --autostash origin main
+          git fetch origin main
+          git reset --soft origin/main
+          for i in 1 2 3 4; do
+            git fetch origin main
+            git reset --soft origin/main
+            if git diff --cached --quiet && ! git diff --quiet; then
+              git add package.json package-lock.json dist/manifest.json dist/hub.js dist/last-check.json
+            fi
+            if git diff --cached --quiet; then
+              echo "No changes after syncing with remote."
+              exit 0
+            fi
+            # commit is already on top of origin/main thanks to soft reset; if not, create it
+            if ! git rev-parse --verify HEAD >/dev/null; then break; fi
+            # create commit pointing at current tree and current remote parent
+            TREE=$(git write-tree)
+            PARENT=$(git rev-parse origin/main)
+            COMMIT=$(git commit-tree "$TREE" -p "$PARENT" -m "chore(ci): publish runtime artifacts [skip ci]")
+            if git push origin "$COMMIT:refs/heads/main"; then exit 0; fi
+            sleep 2
           done
           exit 1
