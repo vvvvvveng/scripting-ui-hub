@@ -520,6 +520,7 @@ function DataTableView(props: any) {
     accessorKey: String(c.key),
     header: String(c.title || c.key),
     enableSorting: c.sortable !== false,
+    sortDescFirst: false,
     cell: (info: any) => renderCellByFormat(info.getValue(), c, info.row.original),
     meta: c,
   })), [JSON.stringify(colsDesc)])
