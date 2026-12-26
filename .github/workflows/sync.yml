@@ -1,0 +1,62 @@
+name: Sync UI Libraries from npm
+
+on:
+  schedule:
+    # Every 6 hours (UTC minute 23)
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Force rebuild even if npm versions unchanged
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "build.mjs"
+      - "package.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uicenter-sync
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check npm upstream and build if changed
+        id: sync
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '--force' || '' }}
+          SRC_CHANGED: ${{ github.event_name == 'push' && '--force' || '' }}
+        run: node scripts/check-and-build.mjs $FORCE $SRC_CHANGED
+      - name: Commit and push updated runtime
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json dist/manifest.json dist/hub.js dist/last-check.json
+          if git diff --cached --quiet; then
+            # Keep scheduled workflow active on GitHub (prevents 60-day auto-disable)
+            LAST=$(git log -1 --format=%ct)
+            NOW=$(date +%s)
+            if [ $((NOW - LAST)) -gt 3456000 ]; then
+              git commit --allow-empty -m "chore: keep scheduled sync active"
+            else
+              echo "No upstream changes."
+              exit 0
+            fi
+          else
+            git commit -m "chore(deps): sync UI libraries from npm $(date -u +%Y-%m-%d)"
+          fi
+          git push
