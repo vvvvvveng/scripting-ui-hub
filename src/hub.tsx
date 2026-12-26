@@ -135,11 +135,12 @@ function CommandPaletteView(props: any) {
                   if (props.closeOnSelect !== false && !props.inline) setOpen(false)
                 }}
               >
-                <span className="uic-cmdk-item-icon">{it.icon || "›"}</span>
+                {it.image ? <img className="uic-cmdk-item-img" src={it.image} alt="" loading="lazy" /> : <span className="uic-cmdk-item-icon">{it.icon || "›"}</span>}
                 <span className="uic-cmdk-item-text">
                   <span className="uic-cmdk-item-label">{it.label}</span>
                   {it.subtitle ? <span className="uic-cmdk-item-sub">{it.subtitle}</span> : null}
                 </span>
+                {it.trailing ? <span className="uic-cmdk-item-trailing">{it.trailing}</span> : null}
                 {it.shortcut ? <kbd className="uic-kbd">{it.shortcut}</kbd> : null}
               </Command.Item>
             ))}

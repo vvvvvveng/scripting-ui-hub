@@ -181,3 +181,6 @@
 .uic-pop-menu { margin-top: 6px; display: flex; flex-direction: column; }
 .uic-pop-item { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; color: var(--uic-text); text-align: left; font-size: 13px; padding: 8px 6px; border-radius: 9px; cursor: pointer; }
 .uic-pop-item:hover { background: var(--uic-card-2); }
+
+.uic-cmdk-item-img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; flex-shrink: 0; background: var(--uic-card-2); }
+.uic-cmdk-item-trailing { font-size: 13px; font-weight: 600; color: var(--uic-accent); font-variant-numeric: tabular-nums; flex-shrink: 0; }
