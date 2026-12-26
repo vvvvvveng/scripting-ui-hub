@@ -57,6 +57,12 @@ jobs:
               exit 0
             fi
           else
-            git commit -m "chore(deps): sync UI libraries from npm $(date -u +%Y-%m-%d)"
+            git commit -m "chore(deps): sync UI libraries from npm $(date -u +%Y-%m-%d) [skip ci]"
           fi
-          git push
+          git pull --rebase --autostash origin main
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            sleep 3
+            git pull --rebase --autostash origin main
+          done
+          exit 1
