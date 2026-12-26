@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "apiVersion": 1,
-  "buildId": "20261226102834-b8735f22",
-  "builtAt": "2026-12-26T10:28:34.300Z",
+  "buildId": "20261226103341-9b26b18a",
+  "builtAt": "2026-12-26T10:33:41.439Z",
   "libs": {
     "sonner": "2.0.8",
     "cmdk": "1.1.1",
@@ -21,8 +21,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
-  "bytes": 796277,
-  "sha256": "b8735f226bac7e3b0018284f33ed5e3b551bedb460c4f2f49ca6fc4d486f3a12",
+  "bytes": 796294,
+  "sha256": "9b26b18a465bcaed61b55db0311efebaaf967c50f71d6fbc014e101995ac478a",
   "hashScope": "payload",
   "bundlePath": "dist/hub.js",
   "bundleUrl": "https://raw.githubusercontent.com/vvvvvveng/scripting-ui-hub/main/dist/hub.js"
