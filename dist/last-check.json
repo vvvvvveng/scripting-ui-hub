@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T10:21:18.878Z",
+  "checkedAt": "2026-12-26T10:27:05.301Z",
   "changed": true,
   "forced": true,
   "diffs": {},
@@ -17,5 +17,5 @@
     "@tanstack/react-table": "9.3.8",
     "@floating-ui/react": "0.27.20"
   },
-  "buildId": "20261226102118-4b3d937d"
+  "buildId": "20261226102705-b8735f22"
 }
