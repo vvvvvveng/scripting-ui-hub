@@ -1,8 +1,13 @@
 {
-  "checkedAt": "2027-01-01T07:19:58.737Z",
-  "changed": false,
+  "checkedAt": "2027-01-01T20:09:46.765Z",
+  "changed": true,
   "forced": false,
-  "diffs": {},
+  "diffs": {
+    "react-dropzone": {
+      "from": "20.2.3",
+      "to": "21.0.0"
+    }
+  },
   "npmLatest": {
     "sonner": "2.0.8",
     "cmdk": "1.1.1",
@@ -13,9 +18,9 @@
     "@dnd-kit/sortable": "10.0.0",
     "@dnd-kit/utilities": "3.2.2",
     "react-day-picker": "10.0.3",
-    "react-dropzone": "20.2.3",
+    "react-dropzone": "21.0.0",
     "@tanstack/react-table": "9.3.8",
     "@floating-ui/react": "0.27.20"
   },
-  "buildId": "20261226103341-9b26b18a"
+  "buildId": "20270101200946-07e06840"
 }

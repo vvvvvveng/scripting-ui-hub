@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "apiVersion": 1,
-  "buildId": "20261226103341-9b26b18a",
-  "builtAt": "2026-12-26T10:33:41.439Z",
+  "buildId": "20270101200946-07e06840",
+  "builtAt": "2027-01-01T20:09:46.750Z",
   "libs": {
     "sonner": "2.0.8",
     "cmdk": "1.1.1",
@@ -15,14 +15,14 @@
     "@dnd-kit/sortable": "10.0.0",
     "@dnd-kit/utilities": "3.2.2",
     "react-day-picker": "10.0.3",
-    "react-dropzone": "20.2.3",
+    "react-dropzone": "21.0.0",
     "@tanstack/react-table": "9.3.8",
     "@floating-ui/react": "0.27.20",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
-  "bytes": 796294,
-  "sha256": "9b26b18a465bcaed61b55db0311efebaaf967c50f71d6fbc014e101995ac478a",
+  "bytes": 796681,
+  "sha256": "07e06840d335f2cea31a07d8d9a6ffa38ecf0243a3be784910c1f6ad090c6808",
   "hashScope": "payload",
   "bundlePath": "dist/hub.js",
   "bundleUrl": "https://raw.githubusercontent.com/vvvvvveng/scripting-ui-hub/main/dist/hub.js"
