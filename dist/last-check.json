@@ -1,13 +1,8 @@
 {
-  "checkedAt": "2027-01-01T20:09:46.765Z",
-  "changed": true,
+  "checkedAt": "2027-01-02T06:51:08.047Z",
+  "changed": false,
   "forced": false,
-  "diffs": {
-    "react-dropzone": {
-      "from": "20.2.3",
-      "to": "21.0.0"
-    }
-  },
+  "diffs": {},
   "npmLatest": {
     "sonner": "2.0.8",
     "cmdk": "1.1.1",
